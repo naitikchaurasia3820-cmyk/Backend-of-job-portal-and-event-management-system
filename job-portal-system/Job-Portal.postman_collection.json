@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Job Portal Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "jobId", "value": "" },
+    { "key": "applicationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Create Job",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Backend Developer Intern\",\n  \"company\": \"TechNova Pvt Ltd\",\n  \"location\": \"Bengaluru, India\",\n  \"description\": \"Work on REST APIs using Node.js and Express.\",\n  \"salary\": 25000,\n  \"jobType\": \"Internship\",\n  \"category\": \"Software Development\"\n}"
+        },
+        "url": "{{baseUrl}}/jobs"
+      }
+    },
+    {
+      "name": "List All Jobs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/jobs" }
+    },
+    {
+      "name": "Search Jobs",
+      "request": { "method": "GET", "url": "{{baseUrl}}/jobs/search?q=backend" }
+    },
+    {
+      "name": "Get Job By ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/jobs/{{jobId}}" }
+    },
+    {
+      "name": "Update Job",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"salary\": 30000\n}" },
+        "url": "{{baseUrl}}/jobs/{{jobId}}"
+      }
+    },
+    {
+      "name": "Delete Job",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/jobs/{{jobId}}" }
+    },
+    {
+      "name": "Apply For Job",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jobId\": \"{{jobId}}\",\n  \"applicantName\": \"Naitik Sharma\",\n  \"applicantEmail\": \"naitik@example.com\",\n  \"resumeLink\": \"https://drive.google.com/my-resume\",\n  \"coverLetter\": \"I am excited to apply for this role.\"\n}"
+        },
+        "url": "{{baseUrl}}/applications"
+      }
+    },
+    {
+      "name": "List All Applications",
+      "request": { "method": "GET", "url": "{{baseUrl}}/applications" }
+    },
+    {
+      "name": "Get Application By ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/applications/{{applicationId}}" }
+    },
+    {
+      "name": "Update Application Status",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"Shortlisted\"\n}" },
+        "url": "{{baseUrl}}/applications/{{applicationId}}"
+      }
+    },
+    {
+      "name": "Delete Application",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/applications/{{applicationId}}" }
+    }
+  ]
+}
